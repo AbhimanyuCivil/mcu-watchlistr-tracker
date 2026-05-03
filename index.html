@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Road to Doomsday — MCU Comic Tracker</title>
+<meta name="description" content="A complete chronological MCU watch order with India streaming info, key reference scenes, and cross-device login. Tick off films and shows on your way to Avengers: Doomsday." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bowlby+One&family=Anton&family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --paper: #fbf2dc;
+    --paper-deep: #f5e8c4;
+    --card: #ffffff;
+    --ink: #161616;
+    --ink-soft: #2a2a2a;
+    --muted: #6b6b6b;
+    --faint: #999;
+    --red: #E62429;
+    --red-deep: #B41B20;
+    --yellow: #FFD93D;
+    --yellow-deep: #E5BD20;
+    --blue: #1F5AA8;
+    --blue-deep: #143E78;
+    --green: #2E8B57;
+    --purple: #6b2c91;
+  }
+  html, body { background: var(--paper); color: var(--ink); font-family: 'Barlow Condensed', sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body { min-height: 100vh; padding-bottom: 100px; position: relative; }
+
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(230, 36, 41, 0.10) 1px, transparent 0),
+      radial-gradient(circle at 6px 6px, rgba(31, 90, 168, 0.07) 1px, transparent 0),
+      radial-gradient(ellipse at 80% 20%, rgba(255, 217, 61, 0.18), transparent 50%),
+      radial-gradient(ellipse at 10% 90%, rgba(230, 36, 41, 0.10), transparent 50%);
+    background-size: 14px 14px, 18px 18px, 100% 100%, 100% 100%;
+    opacity: 0.9;
+  }
+
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.5; mix-blend-mode: multiply;
+  }
+
+  .wrap { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+
+  .marvel-banner { background: var(--red); padding: 12px 20px; text-align: center; border-bottom: 3px solid var(--ink); position: relative; overflow: hidden; }
+  .marvel-banner::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(0,0,0,0.08) 4px, rgba(0,0,0,0.08) 8px); }
+  .marvel-banner-text { font-family: 'Anton', sans-serif; font-size: 13px; letter-spacing: 0.5em; color: #fff; text-transform: uppercase; position: relative; text-shadow: 2px 2px 0 rgba(0,0,0,0.4); }
+
+  .hero { padding: 50px 22px 40px; position: relative; overflow: hidden; border-bottom: 3px solid var(--ink); }
+  .burst { position: absolute; top: 30px; right: -60px; width: 280px; height: 280px; z-index: 0; opacity: 0.85; pointer-events: none; transform: rotate(-12deg); }
+  .burst svg { width: 100%; height: 100%; }
+  .hero-content { position: relative; z-index: 2; }
+
+  .eyebrow { display: inline-block; font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 0.18em; color: #fff; background: var(--blue); padding: 6px 14px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); margin-bottom: 20px; transform: rotate(-1.5deg); }
+
+  h1 { font-family: 'Bangers', cursive; font-size: clamp(54px, 14vw, 110px); line-height: 0.92; letter-spacing: 0.02em; margin-bottom: 14px; color: var(--ink); }
+  h1 .road { display: block; font-size: 0.4em; font-family: 'Bowlby One', sans-serif; color: var(--blue); letter-spacing: 0.05em; margin-bottom: 8px; text-shadow: 3px 3px 0 var(--yellow); }
+  h1 .doom { display: inline-block; color: var(--red); text-shadow: 4px 4px 0 var(--ink), -2px -2px 0 #fff, 8px 8px 0 var(--yellow); transform: rotate(-1.5deg); }
+
+  .subtitle { font-size: 16px; color: var(--ink-soft); max-width: 600px; line-height: 1.55; font-weight: 500; margin-top: 4px; }
+
+  /* Auth bar */
+  .auth-bar { background: #fff; border-bottom: 3px solid var(--ink); padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .auth-status { font-family: 'Bangers', cursive; font-size: 17px; letter-spacing: 0.04em; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+  .auth-status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); border: 2px solid var(--ink); display: inline-block; }
+  .auth-status.logged-in .dot { background: var(--green); }
+  .auth-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .auth-btn { background: var(--yellow); color: var(--ink); border: 2.5px solid var(--ink); padding: 7px 14px; font-family: 'Bangers', cursive; font-size: 15px; letter-spacing: 0.08em; cursor: pointer; transition: all 0.15s ease; box-shadow: 3px 3px 0 var(--ink); text-transform: uppercase; }
+  .auth-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .auth-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .auth-btn.primary { background: var(--red); color: #fff; }
+  .auth-btn.ghost { background: transparent; box-shadow: none; }
+  .auth-btn.ghost:hover { background: var(--paper-deep); transform: none; box-shadow: none; }
+
+  /* Modal */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(20,20,20,0.55); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+  .modal-overlay.show { display: flex; }
+  .modal { background: var(--paper); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 28px 24px; max-width: 420px; width: 100%; position: relative; }
+  .modal-close { position: absolute; top: -12px; right: -12px; background: var(--red); color: #fff; border: 2.5px solid var(--ink); width: 36px; height: 36px; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); font-family: 'Bowlby One', sans-serif; }
+  .modal-title { font-family: 'Bangers', cursive; font-size: 32px; color: var(--ink); margin-bottom: 6px; line-height: 1; }
+  .modal-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 20px; font-weight: 500; }
+  .tab-row { display: flex; gap: 0; margin-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .tab-btn { flex: 1; background: transparent; border: none; padding: 10px 0; font-family: 'Bangers', cursive; font-size: 18px; cursor: pointer; color: var(--muted); letter-spacing: 0.05em; border-bottom: 4px solid transparent; margin-bottom: -2px; }
+  .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-family: 'Anton', sans-serif; font-size: 11px; color: var(--ink); margin-bottom: 6px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .field input { width: 100%; padding: 10px 12px; border: 2.5px solid var(--ink); background: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; box-shadow: 2px 2px 0 var(--ink); outline: none; }
+  .field input:focus { box-shadow: 3px 3px 0 var(--red); }
+  .modal-submit { width: 100%; background: var(--red); color: #fff; border: 2.5px solid var(--ink); padding: 12px; font-family: 'Bangers', cursive; font-size: 20px; letter-spacing: 0.08em; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); text-transform: uppercase; margin-top: 6px; transition: all 0.15s ease; }
+  .modal-submit:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+  .modal-submit:disabled { opacity: 0.6; cursor: wait; }
+  .modal-msg { font-size: 13px; color: var(--red-deep); margin-top: 12px; min-height: 18px; font-weight: 600; text-align: center; }
+  .modal-msg.success { color: var(--green); }
+  .modal-info { font-size: 12px; color: var(--muted); margin-top: 14px; text-align: center; line-height: 1.5; }
+
+  /* Countdown */
+  .countdown { margin: 32px 0 0; padding: 18px 20px; background: var(--yellow); border: 3px solid var(--ink); position: relative; box-shadow: 6px 6px 0 var(--ink); transform: rotate(-0.6deg); }
+  .countdown::before { content: "POW!"; position: absolute; top: -22px; left: 14px; background: var(--red); color: #fff; font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 0.05em; padding: 4px 14px; border: 2.5px solid var(--ink); transform: rotate(-6deg); box-shadow: 3px 3px 0 var(--ink); }
+  .countdown-label { font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 0.1em; color: var(--ink); text-transform: uppercase; margin-top: 6px; }
+  .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .countdown-cell { text-align: center; background: #fff; border: 2px solid var(--ink); padding: 8px 4px; box-shadow: 2px 2px 0 var(--ink); }
+  .countdown-num { font-family: 'Bowlby One', sans-serif; font-size: clamp(22px, 5.5vw, 32px); color: var(--red); line-height: 1; }
+  .countdown-unit { font-family: 'Anton', sans-serif; font-size: 10px; color: var(--ink); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 6px; }
+
+  .progress-section { padding: 24px 22px; background: #fff; border-bottom: 3px solid var(--ink); }
+  .progress-stats { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .progress-stats .label { font-family: 'Anton', sans-serif; font-size: 11px; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; }
+  .progress-count { font-family: 'Bowlby One', sans-serif; font-size: 30px; color: var(--ink); margin-top: 2px; }
+  .progress-count .num { color: var(--red); }
+  .progress-count .total { color: var(--faint); font-size: 18px; }
+  .progress-percent { font-family: 'Bangers', cursive; font-size: 42px; color: var(--blue); text-shadow: 3px 3px 0 var(--yellow); transform: rotate(2deg); display: inline-block; }
+  .progress-bar { width: 100%; height: 14px; background: var(--paper-deep); border: 2px solid var(--ink); position: relative; overflow: hidden; box-shadow: 2px 2px 0 var(--ink); }
+  .progress-fill { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--red), var(--red) 8px, var(--red-deep) 8px, var(--red-deep) 16px); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+  .filters { display: flex; gap: 0; margin: 0; padding: 16px 22px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; background: var(--paper); border-bottom: 3px solid var(--ink); }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-btn { background: #fff; color: var(--ink); border: 2px solid var(--ink); padding: 8px 14px; font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 0.06em; cursor: pointer; transition: all 0.15s ease; white-space: nowrap; margin-right: 8px; box-shadow: 3px 3px 0 var(--ink); text-transform: uppercase; }
+  .filter-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .filter-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .filter-btn.active { background: var(--red); color: #fff; }
+
+  .content-wrap { padding: 0 18px; }
+
+  .phase { margin: 36px 0 18px; padding: 22px 18px; position: relative; background: var(--blue); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); color: #fff; overflow: hidden; }
+  .phase::before { content: ""; position: absolute; top: 0; right: 0; width: 240px; height: 100%; background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.18) 1px, transparent 0); background-size: 12px 12px; pointer-events: none; }
+  .phase-num { display: inline-block; font-family: 'Bangers', cursive; font-size: 14px; color: var(--ink); background: var(--yellow); padding: 3px 10px; border: 2px solid var(--ink); letter-spacing: 0.1em; text-transform: uppercase; transform: rotate(-2deg); margin-bottom: 10px; }
+  .phase-title { font-family: 'Bangers', cursive; font-size: clamp(30px, 7vw, 44px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; color: #fff; text-shadow: 3px 3px 0 var(--ink); }
+  .phase-blurb { font-size: 15px; color: rgba(255,255,255,0.95); margin-top: 10px; max-width: 580px; line-height: 1.5; font-weight: 500; }
+
+  .item { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px; background: var(--card); border: 2.5px solid var(--ink); margin-bottom: 14px; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; position: relative; box-shadow: 4px 4px 0 var(--ink); }
+  .item:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .item:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .item.watched { background: #fefae0; }
+  .item.watched .title { color: var(--muted); }
+  .item.watched::after { content: "WATCHED"; position: absolute; top: 14px; right: 14px; font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 0.12em; color: var(--red); padding: 4px 10px; border: 2.5px solid var(--red); transform: rotate(-8deg); background: rgba(255,255,255,0.7); box-shadow: 2px 2px 0 var(--red-deep); }
+  .item.upcoming { background: #fff5d6; border-color: var(--red); }
+  .item.upcoming .title { color: var(--red); }
+  .item.upcoming::before { content: "COMING SOON"; position: absolute; top: -10px; right: 12px; font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 0.1em; color: #fff; background: var(--red); padding: 3px 10px; border: 2px solid var(--ink); transform: rotate(2deg); box-shadow: 2px 2px 0 var(--ink); }
+
+  .checkbox { width: 26px; height: 26px; border: 2.5px solid var(--ink); background: #fff; flex-shrink: 0; position: relative; margin-top: 2px; transition: all 0.15s ease; box-shadow: 2px 2px 0 var(--ink); }
+  .item:hover .checkbox { background: #fff7c2; }
+  .item.watched .checkbox { background: var(--red); border-color: var(--ink); }
+  .item.watched .checkbox::after { content: ""; position: absolute; left: 7px; top: 2px; width: 6px; height: 13px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .item.upcoming .checkbox { background: var(--yellow); }
+  .item.upcoming .checkbox::after { content: "★"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--red); font-size: 14px; font-weight: bold; }
+
+  .body-content { min-width: 0; }
+  .number { font-family: 'Anton', sans-serif; font-size: 11px; color: var(--faint); letter-spacing: 0.2em; }
+  .title { font-family: 'Bowlby One', sans-serif; font-size: 18px; color: var(--ink); margin-top: 4px; line-height: 1.2; padding-right: 90px; }
+  .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-family: 'Anton', sans-serif; font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+  .tag { padding: 3px 8px; border: 2px solid var(--ink); text-transform: uppercase; font-weight: 700; font-size: 10px; letter-spacing: 0.12em; box-shadow: 1.5px 1.5px 0 var(--ink); }
+  .tag.movie { background: var(--yellow); color: var(--ink); }
+  .tag.series { background: var(--blue); color: #fff; }
+  .tag.special { background: #d4a4d4; color: var(--ink); }
+  .year-badge { color: var(--muted); font-weight: 700; }
+  .description { font-size: 14.5px; color: var(--ink-soft); margin-top: 10px; line-height: 1.55; font-weight: 500; }
+
+  /* Reference scene box */
+  .reference { margin-top: 12px; padding: 10px 12px; background: #fffbe8; border: 2px dashed var(--purple); position: relative; }
+  .reference-label { display: inline-block; font-family: 'Bangers', cursive; font-size: 13px; color: #fff; background: var(--purple); padding: 2px 8px; border: 2px solid var(--ink); transform: rotate(-2deg); position: absolute; top: -11px; left: 10px; letter-spacing: 0.08em; box-shadow: 2px 2px 0 var(--ink); }
+  .reference-text { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; font-weight: 500; margin-top: 6px; }
+
+  .platform-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-family: 'Bangers', cursive; font-size: 16px; color: var(--ink); text-decoration: none; letter-spacing: 0.06em; padding: 6px 12px; border: 2.5px solid var(--ink); background: var(--yellow); transition: all 0.15s ease; box-shadow: 3px 3px 0 var(--ink); text-transform: uppercase; }
+  .platform-link:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); background: var(--red); color: #fff; }
+  .platform-link.cinema { background: var(--red); color: #fff; }
+  .platform-link.cinema:hover { background: var(--blue); }
+
+  .item.hidden { display: none; }
+
+  .actions { display: flex; justify-content: space-between; align-items: center; margin: 50px 22px 0; padding: 24px 0; border-top: 3px solid var(--ink); }
+  .reset-btn { background: #fff; color: var(--ink); border: 2.5px solid var(--ink); font-family: 'Bangers', cursive; font-size: 16px; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px; transition: all 0.15s ease; box-shadow: 3px 3px 0 var(--ink); }
+  .reset-btn:hover { background: var(--red); color: #fff; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .footer-note { font-family: 'Anton', sans-serif; font-size: 11px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .bottom-banner { margin-top: 30px; padding: 16px 20px; text-align: center; background: var(--red); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); position: relative; overflow: hidden; }
+  .bottom-banner::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(0,0,0,0.08) 4px, rgba(0,0,0,0.08) 8px); }
+  .bottom-banner-text { font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 0.2em; color: #fff; text-transform: uppercase; position: relative; text-shadow: 2px 2px 0 rgba(0,0,0,0.5); }
+
+  .loading { text-align: center; padding: 60px 20px; color: var(--muted); font-family: 'Bangers', cursive; font-size: 18px; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .item, .phase { animation: slideUp 0.4s ease both; }
+  @keyframes wiggle { 0%, 100% { transform: rotate(-0.6deg); } 50% { transform: rotate(0.6deg); } }
+  .countdown { animation: wiggle 4s ease-in-out infinite; }
+
+  .sync-pill { display: inline-flex; align-items: center; gap: 6px; font-family: 'Anton', sans-serif; font-size: 10px; color: var(--green); letter-spacing: 0.15em; text-transform: uppercase; padding: 3px 8px; border: 1.5px solid var(--green); background: rgba(46,139,87,0.08); }
+  .sync-pill.syncing { color: var(--blue); border-color: var(--blue); background: rgba(31,90,168,0.08); }
+  .sync-pill.local { color: var(--muted); border-color: var(--muted); background: transparent; }
+
+@media (max-width: 768px) {
+  .wrap{max-width:100%;}
+  .hero{padding:32px 16px 24px;}
+  .auth-bar,.progress-section,.filters,.content-wrap,.actions{padding-left:16px;padding-right:16px;}
+  .actions{flex-direction:column;gap:12px;align-items:stretch;}
+  .item{grid-template-columns:1fr;gap:10px;}
+  .checkbox{margin-top:0;}
+  .title{padding-right:0;font-size:17px;}
+  .countdown-grid{grid-template-columns:repeat(2,1fr);}
+  .progress-stats{flex-direction:column;gap:12px;align-items:flex-start;}
+  .bottom-banner-text,.marvel-banner-text{letter-spacing:.08em;font-size:14px;}
+}
+@media (min-width: 769px) {
+  .wrap{max-width:1100px;}
+  .content-wrap{padding:0 24px;}
+}
+
+
+.dark-mode{background:#0b0b0b!important;color:#f5f5f5!important}
+.dark-mode .item,.dark-mode .progress-section,.dark-mode .auth-bar{background:#1a1a1a!important;color:#fff!important}
+.dark-mode .title,.dark-mode .subtitle,.dark-mode .footer-note{color:#fff!important}
+#searchBox{max-width:100%}
+.item{border-radius:16px}
+.item:hover{transform:translateY(-4px)}
+
+/* V2 Legendary */
+body{transition:background .4s,color .4s}
+#legendaryIntro{position:fixed;inset:0;background:linear-gradient(135deg,#000,#300);color:#fff;z-index:5000;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:Anton,sans-serif}
+#legendaryIntro h1{font-size:48px;letter-spacing:.08em}
+.phase{border-radius:20px}
+.item{overflow:hidden;position:relative}
+.item::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%);transition:1s}
+.item:hover::before{transform:translateX(100%)}
+.legend-btn{padding:10px 14px;background:#e62429;color:#fff;border:none;border-radius:10px;cursor:pointer;margin-left:8px}
+.row-tools{padding:12px 22px;background:#111;color:#fff;display:flex;gap:8px;flex-wrap:wrap}
+
+
+  html { scroll-behavior: smooth; }
+  body.modal-open { overflow: hidden; }
+  .skip-link { position: absolute; left: 12px; top: -48px; z-index: 2000; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); padding: 8px 12px; font-family: 'Bangers', cursive; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
+  .skip-link:focus { top: 12px; }
+  .legend-btn, .auth-btn, .filter-btn, .reset-btn, .modal-close, .modal-submit, .tab-btn, .platform-link { min-height: 44px; }
+  .legend-btn:focus-visible, .auth-btn:focus-visible, .filter-btn:focus-visible, .reset-btn:focus-visible, .modal-close:focus-visible, .modal-submit:focus-visible, .tab-btn:focus-visible, .platform-link:focus-visible, #searchBox:focus-visible, #themeToggle:focus-visible, .item:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .row-tools { position: sticky; top: 0; z-index: 20; border-bottom: 3px solid var(--ink); }
+  .row-tools .legend-btn { min-width: 0; }
+  .search-tools { padding: 16px 22px; background: #111; color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 3px solid var(--ink); }
+  #searchBox { flex: 1 1 240px; width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid #e62429; font-size: 16px; min-height: 46px; }
+  #themeToggle { min-height: 46px; padding: 10px 14px; background: #e62429; color: #fff; border: 2px solid var(--ink); border-radius: 8px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+  #themeToggle:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  #themeToggle:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .item { will-change: transform; }
+  .item[role="button"] { user-select: none; }
+  .item.hidden-by-search, .item.hidden-by-filter { display: none !important; }
+  .item.upcoming { cursor: default; }
+  .item .platform-link { position: relative; z-index: 2; }
+  .toast { position: fixed; right: 16px; bottom: 16px; z-index: 3000; max-width: min(92vw, 340px); background: #fff; color: var(--ink); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 12px 14px; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; display: none; }
+  .toast.show { display: block; animation: slideUp 0.2s ease both; }
+  .toast.success { background: #f0fff2; }
+  .toast.error { background: #fff0f0; }
+  .badge-sheet { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.65); z-index: 2500; padding: 20px; }
+  .badge-sheet.show { display: flex; }
+  .badge-card { width: min(100%, 420px); background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 24px; text-align: center; position: relative; }
+  .badge-name { font-family: 'Bangers', cursive; font-size: 32px; color: var(--red); letter-spacing: .05em; }
+  .badge-copy { margin-top: 10px; font-size: 16px; color: var(--ink-soft); }
+  .badge-percent { display: inline-block; margin-top: 14px; background: var(--yellow); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 8px 14px; font-family: 'Bowlby One', sans-serif; font-size: 26px; }
+  .badge-actions { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .sr-status { position: absolute; left: -9999px; }
+  .dark-mode { background: #0b0b0b !important; color: #f5f5f5 !important; }
+  .dark-mode::before { opacity: 0.65; }
+  .dark-mode .marvel-banner, .dark-mode .bottom-banner { border-color: #f5f5f5; }
+  .dark-mode .item, .dark-mode .progress-section, .dark-mode .auth-bar, .dark-mode .modal, .dark-mode .countdown-cell, .dark-mode .field input, .dark-mode .toast, .dark-mode .badge-card { background: #1a1a1a !important; color: #fff !important; }
+  .dark-mode .title, .dark-mode .subtitle, .dark-mode .footer-note, .dark-mode .description, .dark-mode .modal-subtitle, .dark-mode .reference-text, .dark-mode .badge-copy { color: #f5f5f5 !important; }
+  .dark-mode .filters, .dark-mode .search-tools, .dark-mode .row-tools { background: #111 !important; }
+  .dark-mode .filter-btn, .dark-mode .reset-btn, .dark-mode .auth-btn.ghost { background: #1f1f1f; color: #fff; border-color: #fff; box-shadow: 3px 3px 0 #fff; }
+  .dark-mode .filter-btn.active, .dark-mode .auth-btn.primary, .dark-mode .modal-submit, .dark-mode #themeToggle { background: var(--red); color: #fff; border-color: #fff; }
+  .dark-mode .phase, .dark-mode .platform-link.cinema { border-color: #fff; }
+  .dark-mode .platform-link { color: #fff; border-color: #fff; box-shadow: 3px 3px 0 #fff; }
+  .dark-mode .reference { background: #2a2235; }
+  @media (max-width: 768px) {
+    .row-tools { padding: 12px 16px; }
+    .search-tools { padding: 14px 16px; }
+    #themeToggle { width: 100%; }
+    .modal { padding: 24px 18px; }
+    .modal-close { top: -10px; right: -10px; }
+    .item.watched::after, .item.upcoming::before { right: 10px; }
+    .toast { right: 12px; left: 12px; bottom: 12px; max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .countdown, .item, .phase, .toast.show { animation: none !important; }
+    .item:hover, .auth-btn:hover, .filter-btn:hover, .reset-btn:hover, .platform-link:hover, #themeToggle:hover { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="live-region" class="sr-status" aria-live="polite"></div>
+<div id="legendaryIntro"><h1>MCU WATCHLIST TRACKER</h1><p>Entering the Multiverse...</p></div>
+
+<div class="marvel-banner">
+  <div class="marvel-banner-text">★ MCU Watchlist Tracker ★</div>
+</div>
+
+<div class="row-tools"><button class="legend-btn" id="randomBtn" type="button">🎲 What Next?</button><button class="legend-btn" id="badgeBtn" type="button">🏅 My Badge</button></div><div class="wrap">
+
+  <div class="hero">
+    <div class="burst" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="100,10 115,55 165,40 135,80 195,90 140,110 175,160 120,135 110,195 90,140 40,180 65,125 5,115 60,95 25,45 80,65" fill="#FFD93D" stroke="#161616" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="100,40 110,70 145,60 125,90 165,95 130,108 150,140 115,125 108,165 92,128 60,150 75,115 35,108 70,95 50,65 88,80" fill="#E62429" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow">Earth-616 // Sacred Timeline</span>
+      <h1>
+        <span class="road">The Road to</span>
+        <span class="doom">DOOMSDAY!</span>
+      </h1>
+      <p class="subtitle">A complete chronological MCU watch order with India streaming info, key reference scenes, and progress that syncs across your devices when you sign in.</p>
+
+      <div class="countdown">
+        <div class="countdown-label">Avengers: Doomsday in cinemas</div>
+        <div class="countdown-grid">
+          <div class="countdown-cell"><div class="countdown-num" id="cd-days">—</div><div class="countdown-unit">Days</div></div>
+          <div class="countdown-cell"><div class="countdown-num" id="cd-hours">—</div><div class="countdown-unit">Hours</div></div>
+          <div class="countdown-cell"><div class="countdown-num" id="cd-mins">—</div><div class="countdown-unit">Mins</div></div>
+          <div class="countdown-cell"><div class="countdown-num" id="cd-secs">—</div><div class="countdown-unit">Secs</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-bar">
+    <div class="auth-status" id="auth-status">
+      <span class="dot"></span>
+      <span id="auth-status-text">Guest mode (this device only)</span>
+    </div>
+    <div class="auth-actions" id="auth-actions">
+      <button class="auth-btn primary" id="open-signin">Log In</button>
+      <button class="auth-btn" id="open-signup">Sign Up</button>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-stats">
+      <div>
+        <div class="label">Mission Progress <span class="sync-pill local" id="sync-pill">Local Save</span></div>
+        <div class="progress-count"><span class="num" id="watched-count">0</span> <span class="total">/ <span id="total-count">0</span></span></div>
+      </div>
+      <div class="progress-percent" id="percent">0%</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="search-tools"><label class="sr-only" for="searchBox">Search MCU titles</label><input id="searchBox" placeholder="Search titles or heroes..." autocomplete="off" /><button id="themeToggle" type="button" aria-pressed="false">🌙 Toggle Dark Mode</button></div><div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="unwatched">Unwatched</button>
+    <button class="filter-btn" data-filter="watched">Watched</button>
+    <button class="filter-btn" data-filter="movie">Movies</button>
+    <button class="filter-btn" data-filter="series">Series</button>
+  </div>
+
+  <div class="content-wrap">
+    <div id="content"><div class="loading">Loading the Sacred Timeline...</div></div>
+  </div>
+
+  <div class="actions">
+    <span class="footer-note">★ Tap any card to mark it watched</span>
+    <button class="reset-btn" id="reset-btn" type="button">Reset Progress</button>
+  </div>
+
+</div>
+
+<div class="bottom-banner">
+  <div class="bottom-banner-text">★ Made by Abhimanyu Anant Kamthan with love for fellow Marvel nerds ★</div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">×</button>
+    <div class="modal-title" id="modal-title">Welcome Back!</div>
+    <div class="modal-subtitle" id="modal-subtitle">Sign in to sync your progress across devices.</div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="signin">Log In</button>
+      <button class="tab-btn" data-tab="signup">Sign Up</button>
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="auth-email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="auth-password" placeholder="At least 6 characters" autocomplete="current-password" />
+    </div>
+
+    <button class="modal-submit" id="auth-submit">Log In</button>
+    <div class="modal-msg" id="auth-msg"></div>
+    <div class="modal-info" id="auth-info">Your watch progress will sync to the cloud and be available on any device you log into.</div>
+  </div>
+</div>
+
+
+
+
+<div class="badge-sheet" id="badge-sheet" aria-hidden="true">
+  <div class="badge-card" role="dialog" aria-modal="true" aria-labelledby="badge-title">
+    <button class="modal-close" id="badge-close" type="button" aria-label="Close badge">×</button>
+    <div class="badge-name" id="badge-title">MCU Rookie</div>
+    <div class="badge-copy" id="badge-copy">Keep going — your multiverse run has begun.</div>
+    <div class="badge-percent" id="badge-percent">0%</div>
+    <div class="badge-actions">
+      <button class="auth-btn primary" id="badge-share" type="button">Copy Badge</button>
+      <button class="auth-btn" id="badge-okay" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const SUPABASE_URL = "https://uguqawsxovgvnfotasnu.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVndXFhd3N4b3Zndm5mb3Rhc251Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc4MDkzOTUsImV4cCI6MjA5MzM4NTM5NX0.BQzqK0kFJ5XCdRmO1hcYDecqMgGnW4L9TE7UnQHEdDc";
+
+  const data = [
+    { phase: "WWII & Pre-Modern Era", phaseNum: "Origin Era", phaseBlurb: "Ancient Wakanda, the Tesseract, the Red Room, and a 1990s Skrull war set the table before the Avengers existed." },
+    { n: 1, title: "Eyes of Wakanda", type: "series", year: "1260 BC to 1896 AD", platform: "JioHotstar", desc: "Animated anthology following the Hatut Zaraze, Wakanda's elite warriors retrieving stolen vibranium across thousands of years of history.", ref: "Episode 3 features Iron Fist as a key historical figure. The first MCU animated series confirmed to be set in the Sacred Timeline." },
+    { n: 2, title: "Captain America: The First Avenger", type: "movie", year: "1942 to 1945", platform: "JioHotstar", desc: "A scrawny Steve Rogers becomes the first super soldier and battles Hydra during World War II.", ref: "Red Skull's Tesseract is later revealed as the Space Stone. Post credits Nick Fury offers Steve a mission, leading directly into The Avengers." },
+    { n: 3, title: "Marvel One-Shot: Agent Carter", type: "special", year: "1946", platform: "JioHotstar", desc: "Peggy Carter takes on a solo SHIELD mission while her male colleagues underestimate her.", ref: "Howard Stark personally recruits Peggy to co-found SHIELD, the agency that will shape the entire MCU." },
+    { n: 4, title: "Agent Carter (Season 1)", type: "series", year: "1946", platform: "JioHotstar", desc: "Peggy fights espionage and casual sexism in early SHIELD while clearing Howard Stark's name.", ref: "Steve's recovered blood vials seed the Hydra inside SHIELD reveal that explodes in Winter Soldier." },
+    { n: 5, title: "Agent Carter (Season 2)", type: "series", year: "1947", platform: "JioHotstar", desc: "Peggy investigates a dark zero matter mystery in 1947 Los Angeles.", ref: "Zero Matter is the first hint of the Darkforce dimension that Cloak and Doctor Strange later tap into." },
+    { n: 6, title: "Captain Marvel", type: "movie", year: "1995", platform: "JioHotstar", desc: "Carol Danvers discovers her cosmic origins and joins Nick Fury in the middle of a Skrull war.", ref: "The Tesseract spends decades hidden inside Goose the Flerken. Post credits Carol responds to Fury's pager from Infinity War's ending." },
+
+    { phase: "Phase One & Two", phaseNum: "Phase 1 + 2", phaseBlurb: "The Avengers come together, Hydra falls, and the cosmic side of the universe opens up." },
+    { n: 7, title: "Iron Man", type: "movie", year: "2010", platform: "JioHotstar", desc: "A captured Tony Stark builds an armoured suit in a cave and becomes Iron Man.", ref: "Post credits Nick Fury walks into Tony's living room and says the words Avenger Initiative, launching the entire MCU." },
+    { n: 8, title: "The Incredible Hulk", type: "movie", year: "2011", platform: "JioHotstar", desc: "Bruce Banner runs from the US Army while battling his own gamma fueled rage.", ref: "Tony Stark visits General Ross at the end and says they are putting a team together. Sets up The Avengers." },
+    { n: 9, title: "Iron Man 2", type: "movie", year: "2011", platform: "JioHotstar", desc: "Tony battles a Russian physicist with a grudge while his arc reactor slowly poisons him.", ref: "Post credits Coulson finds Mjolnir embedded in a New Mexico crater, directly setting up Thor." },
+    { n: 10, title: "Thor", type: "movie", year: "2011", platform: "JioHotstar", desc: "An arrogant Asgardian prince is exiled to Earth and learns humility the hard way.", ref: "Hawkeye debuts as a SHIELD agent. Post credits Selvig is shown the Tesseract by Fury, with Loki silently controlling him." },
+    { n: 11, title: "The Avengers", type: "movie", year: "2012", platform: "JioHotstar", desc: "Loki opens a portal over New York and Earth's mightiest heroes assemble for the first time.", ref: "Loki's scepter is later confirmed to contain the Mind Stone. Post credits Thanos smiles for the first time on screen." },
+    { n: 12, title: "Iron Man 3", type: "movie", year: "2012", platform: "JioHotstar", desc: "A post New York Tony hunts a terrorist called the Mandarin while battling panic attacks.", ref: "Post credits Bruce Banner is revealed to be Tony's reluctant therapist. The fake Mandarin Trevor Slattery returns later in Shang-Chi and Wonder Man." },
+    { n: 13, title: "Thor: The Dark World", type: "movie", year: "2013", platform: "JioHotstar", desc: "Thor faces the Dark Elves trying to plunge all nine realms back into darkness.", ref: "The Aether is given to The Collector and is later confirmed as the Reality Stone." },
+    { n: 14, title: "Agents of S.H.I.E.L.D. (Season 1)", type: "series", year: "2013-14", platform: "JioHotstar", desc: "Phil Coulson leads a SHIELD team in the aftermath of the Battle of New York.", ref: "Mid season twist syncs perfectly with Winter Soldier, revealing Hydra has been inside SHIELD for decades." },
+    { n: 15, title: "Captain America: The Winter Soldier", type: "movie", year: "2014", platform: "JioHotstar", desc: "Steve uncovers a Hydra conspiracy hidden inside SHIELD itself.", ref: "Bucky is revealed as the Winter Soldier. Post credits introduce Quicksilver and Scarlet Witch in a Hydra cell." },
+    { n: 16, title: "Agents of S.H.I.E.L.D. (Season 2)", type: "series", year: "2014-15", platform: "JioHotstar", desc: "The team rebuilds SHIELD from the ashes while battling Hydra remnants and Inhumans.", ref: "Skye becomes Daisy and is revealed as Inhuman, launching the Kree connection that Captain Marvel later expands." },
+    { n: 17, title: "Guardians of the Galaxy", type: "movie", year: "2014", platform: "JioHotstar", desc: "A ragtag space crew accidentally steals an Infinity Stone and saves a planet.", ref: "The Orb contains the Power Stone. Thanos appears in person ordering Ronan, his first proper screen appearance." },
+    { n: 18, title: "Guardians of the Galaxy Vol. 2", type: "movie", year: "2014", platform: "JioHotstar", desc: "Peter Quill meets his cosmic father Ego and learns family is what you choose.", ref: "Stallone as Stakar Ogord introduces the original 1970s Guardians team. Adam Warlock teased in a post credits scene." },
+    { n: 19, title: "Daredevil (Season 1)", type: "series", year: "2015", platform: "JioHotstar", desc: "A blind lawyer becomes a vigilante in Hell's Kitchen while chasing kingpin Wilson Fisk.", ref: "Constant references to the incident, the citywide trauma of the Battle of New York from The Avengers." },
+    { n: 20, title: "Jessica Jones (Season 1)", type: "series", year: "2015", platform: "JioHotstar", desc: "A private eye with super strength confronts her abuser, the mind controlling Kilgrave.", ref: "Trish Walker's krav maga obsession seeds her future Hellcat arc and the Defenders crossover." },
+    { n: 21, title: "Daredevil (Season 2)", type: "series", year: "2016", platform: "JioHotstar", desc: "Matt clashes with the brutal vigilante Punisher and reconnects with Elektra.", ref: "The Hand and ninja resurrection magic, plus Elektra as the Black Sky, set the entire Defenders crossover in motion." },
+    { n: 22, title: "Luke Cage (Season 1)", type: "series", year: "2016", platform: "JioHotstar", desc: "A bulletproof ex con becomes Harlem's reluctant hero.", ref: "Rosario Dawson's Claire Temple becomes the connective thread tying every Defenders show together." },
+    { n: 23, title: "Iron Fist (Season 1)", type: "series", year: "2016", platform: "JioHotstar", desc: "Danny Rand returns to NYC after years in K'un Lun, wielding the immortal Iron Fist.", ref: "K'un Lun mythology and the Hand's true purpose feed directly into The Defenders climax." },
+    { n: 24, title: "The Defenders", type: "series", year: "2016", platform: "JioHotstar", desc: "New York's four street level heroes unite against the ancient ninja cult The Hand.", ref: "Elektra fully resurrected as Black Sky. Matt Murdock left for dead in the rubble, setting up Daredevil S3." },
+    { n: 25, title: "The Punisher (Season 1)", type: "series", year: "2017", platform: "JioHotstar", desc: "Frank Castle hunts the men who killed his family and uncovers a deep state cover up.", ref: "Karen Page from Daredevil bridges Frank into the wider Defenders mythology." },
+    { n: 26, title: "Avengers: Age of Ultron", type: "movie", year: "2015", platform: "JioHotstar", desc: "Tony's peacekeeping AI Ultron decides peace means ending humanity itself.", ref: "Vision is born from the Mind Stone. Thor sees a vision of all six Stones, and Thanos finally puts on the Gauntlet himself." },
+    { n: 27, title: "Ant-Man", type: "movie", year: "2015", platform: "JioHotstar", desc: "A reformed thief becomes a tiny but mighty hero with a shrinking suit.", ref: "Post credits Cap, Falcon, and Bucky are pinned to a vise, the cold open setup for Civil War." },
+    { n: 28, title: "Agents of S.H.I.E.L.D. (Season 3)", type: "series", year: "2015-16", platform: "JioHotstar", desc: "The team confronts the Inhuman uprising and the ancient parasite Hive.", ref: "Inhuman population growth ties directly into the wider MCU's powered people debate that fuels Civil War." },
+
+    { phase: "Phase Three", phaseNum: "Phase 3", phaseBlurb: "The Infinity Saga peaks. Civil War, Wakanda, the Snap, and the Time Heist." },
+    { n: 29, title: "Captain America: Civil War", type: "movie", year: "2016", platform: "JioHotstar", desc: "The Avengers split bitterly over government oversight and a manipulated framing job.", ref: "Spider-Man and Black Panther make full MCU debuts. Zemo's plan to fracture the Avengers leaves Earth defenseless against Thanos." },
+    { n: 30, title: "Black Widow", type: "movie", year: "2016", platform: "JioHotstar", desc: "Natasha confronts her Red Room past and her fractured spy family.", ref: "Yelena Belova is introduced and goes on to star in Hawkeye and lead Thunderbolts. Post credits she is sent to hunt Clint." },
+    { n: 31, title: "Spider-Man: Homecoming", type: "movie", year: "2016", platform: "JioHotstar", desc: "Peter Parker juggles high school and a Chitauri tech arms dealer called the Vulture.", ref: "Vulture's weapons are scavenged from the Battle of New York. Damage Control debuts and later anchors Ms. Marvel and Hawkeye." },
+    { n: 32, title: "Doctor Strange", type: "movie", year: "2016-17", platform: "JioHotstar", desc: "An arrogant surgeon loses his hands and learns the mystic arts in Kamar-Taj.", ref: "The Eye of Agamotto is revealed in the climax to contain the Time Stone. Post credits Mordo turns villain by stripping a sorcerer of magic." },
+    { n: 33, title: "Black Panther", type: "movie", year: "2016", platform: "JioHotstar", desc: "T'Challa defends Wakanda's throne from his cousin Killmonger.", ref: "Post credits Bucky wakes up in Wakanda, healed and recovering, ready to return as the White Wolf in Infinity War." },
+    { n: 34, title: "Agents of S.H.I.E.L.D. (Season 4)", type: "series", year: "2016-17", platform: "JioHotstar", desc: "Ghost Rider, life model decoys, and the simulated reality known as the Framework.", ref: "Robbie Reyes brings the Spirits of Vengeance into the MCU, opening the door for the supernatural side of the Multiverse Saga." },
+    { n: 35, title: "Jessica Jones (Season 2)", type: "series", year: "2018", platform: "JioHotstar", desc: "Jessica investigates the lab that gave her powers and the mother she never buried.", ref: "IGH connects Jessica's origin to the broader Defenders era of unethical experimentation." },
+    { n: 36, title: "Iron Fist (Season 2)", type: "series", year: "2018", platform: "JioHotstar", desc: "Danny battles his old friend Davos who claims the Iron Fist for himself.", ref: "Typhoid Mary is introduced and Colleen Wing finally takes up the Iron Fist herself." },
+    { n: 37, title: "Luke Cage (Season 2)", type: "series", year: "2018", platform: "JioHotstar", desc: "Luke faces Bushmaster, a Jamaican rival with his own claim on Harlem.", ref: "Bushmaster's Nightshade plant teases the magical underbelly that fully blooms in WandaVision and Agatha All Along." },
+    { n: 38, title: "Inhumans", type: "series", year: "2017", platform: "JioHotstar", desc: "The royal family of Attilan flees to Hawaii after a coup on the moon.", ref: "Black Bolt later reappears as a member of the Illuminati in Multiverse of Madness on Earth-838." },
+    { n: 39, title: "Runaways (Seasons 1 to 3)", type: "series", year: "2017-19", platform: "JioHotstar", desc: "Six LA teenagers discover their parents are actually a supervillain cult.", ref: "Crosses over with Cloak and Dagger in Season 3, expanding the MCU's TV-side mystical world." },
+    { n: 40, title: "Cloak & Dagger (Seasons 1 to 2)", type: "series", year: "2018-19", platform: "JioHotstar", desc: "Two New Orleans teens with linked powers fight a corporate energy conspiracy.", ref: "Their powers come from Roxxon, the same shadowy corporation that appears in Iron Man, Agent Carter, and Daredevil." },
+    { n: 41, title: "Thor: Ragnarok", type: "movie", year: "2017", platform: "JioHotstar", desc: "Thor escapes the gladiator planet Sakaar to stop Hela from destroying Asgard.", ref: "Loki secretly grabs the Tesseract from Asgard's vault, a callback that becomes the cold open of Infinity War. Asgardian refugees meet Thanos seconds after the credits." },
+    { n: 42, title: "The Punisher (Season 2)", type: "series", year: "2019", platform: "JioHotstar", desc: "Frank protects a young woman from a relentless killer with religious zeal.", ref: "Sets up Frank's continued solo war that bridges him into Daredevil Born Again S1 and his own Punisher: One Last Kill special." },
+    { n: 43, title: "Jessica Jones (Season 3)", type: "series", year: "2019", platform: "JioHotstar", desc: "Jessica faces a calculating serial killer for the final case of the series.", ref: "Closes the original Defenders saga and frees the characters for their post-Disney revival starting with Born Again." },
+    { n: 44, title: "Daredevil (Season 3)", type: "series", year: "2018", platform: "JioHotstar", desc: "Wilson Fisk's return shatters Matt's body and faith in equal measure.", ref: "Bullseye is introduced. Fisk's empire rebuild here directly sets him up as Mayor in Hawkeye, Echo, and Born Again." },
+    { n: 45, title: "Ant-Man and the Wasp", type: "movie", year: "2018", platform: "JioHotstar", desc: "Scott and Hope race to save Janet Van Dyne from the Quantum Realm.", ref: "Post credits Scott is stranded in the Quantum Realm during the Snap, the exact thread Endgame pulls to reverse it." },
+    { n: 46, title: "Agents of S.H.I.E.L.D. (Season 5)", type: "series", year: "2017-18", platform: "JioHotstar", desc: "The team is yanked into a dystopian future where Earth has been shattered.", ref: "Their absence during the Snap is explicitly explained as them being off-world during Infinity War's events." },
+    { n: 47, title: "Avengers: Infinity War", type: "movie", year: "2018", platform: "JioHotstar", desc: "Thanos comes for the Stones and ends with the Snap that erases half of all life.", ref: "Doctor Strange sees 14 million possible futures and trades the Time Stone for one specific outcome that pays off in Endgame." },
+    { n: 48, title: "Helstrom", type: "series", year: "2020", platform: "JioHotstar", desc: "The siblings of a notorious serial killer hunt the supernatural in the Pacific Northwest.", ref: "A loose tie-in to the MCU's growing horror branch alongside Werewolf by Night and Moon Knight." },
+    { n: 49, title: "Avengers: Endgame", type: "movie", year: "2018-23", platform: "JioHotstar", desc: "Five years after the Snap, the surviving Avengers attempt a Time Heist to undo it.", ref: "Cap finally lifts Mjolnir. Tony's snap kills Thanos. Steve returns the Stones and lives a full life with Peggy, paid off in Loki S2." },
+    { n: 50, title: "Agents of S.H.I.E.L.D. (Seasons 6 and 7)", type: "series", year: "2019-20", platform: "JioHotstar", desc: "The team time jumps across decades to keep history from unravelling.", ref: "The Quantum Bridge mechanics loosely foreshadow the multiversal travel that Loki and Quantumania later formalise." },
+
+    { phase: "Phase Four & Five", phaseNum: "Phase 4 + 5", phaseBlurb: "The Multiverse Saga begins. The Sacred Timeline cracks, Loki ascends, and Doom is set in motion." },
+    { n: 51, title: "WandaVision", type: "series", year: "2023", platform: "JioHotstar", desc: "Wanda lives inside a sitcom that papers over her grief, until reality starts to push back.", ref: "Wanda becomes the Scarlet Witch and finds the Darkhold, the cursed book that drives her in Multiverse of Madness." },
+    { n: 52, title: "The Falcon and the Winter Soldier", type: "series", year: "2024", platform: "JioHotstar", desc: "Sam and Bucky tackle a fractured post Blip world and a new government Captain America.", ref: "Sam takes up the shield as the new Captain America, leading directly into Brave New World." },
+    { n: 53, title: "Loki (Season 1)", type: "series", year: "2018+", platform: "JioHotstar", desc: "A variant Loki is recruited by the Time Variance Authority to fix the Sacred Timeline.", ref: "He Who Remains, a Kang variant, is killed by Sylvie. The Sacred Timeline branches and the multiverse officially opens. This is the engine of Doomsday." },
+    { n: 54, title: "What If...? (Season 1)", type: "series", year: "Multiverse", platform: "JioHotstar", desc: "The Watcher narrates alternate MCU timelines where one tiny choice changes everything.", ref: "Ultron-Vision wields all six Stones and threatens the multiverse, foreshadowing the cosmic stakes of the Multiverse Saga." },
+    { n: 55, title: "Spider-Man: Far From Home", type: "movie", year: "2024", platform: "JioHotstar", desc: "Peter battles the illusionist Mysterio across Europe and gets framed for murder.", ref: "Post credits J.K. Simmons returns as J. Jonah Jameson and reveals Peter's identity, setting up No Way Home's spell." },
+    { n: 56, title: "Shang-Chi and the Legend of the Ten Rings", type: "movie", year: "2024", platform: "JioHotstar", desc: "Shang-Chi confronts his father, the ancient warlord Wenwu, and the Ten Rings empire.", ref: "Post credits Bruce, Carol, and Wong study the Ten Rings broadcasting an unknown signal into deep space." },
+    { n: 57, title: "Eternals", type: "movie", year: "2024", platform: "JioHotstar", desc: "Immortal cosmic beings reveal themselves and their long secret mission on Earth.", ref: "The Celestial Tiamut emerges and is frozen mid birth. His exposed body later yields adamantium in Brave New World. Post credits Eros and the Black Knight debut." },
+    { n: 58, title: "Hawkeye", type: "series", year: "2024", platform: "JioHotstar", desc: "Clint mentors Kate Bishop while dodging the consequences of his Ronin years.", ref: "Wilson Fisk returns as the Kingpin. Maya Lopez is introduced and spins off into Echo. Yelena tries to assassinate Clint." },
+    { n: 59, title: "Moon Knight", type: "series", year: "2025", platform: "JioHotstar", desc: "An accountant with dissociative identity disorder is the avatar of an Egyptian moon god.", ref: "Egyptian gods enter the MCU pantheon. Post credits reveals Marc's third personality Jake Lockley as a remorseless killer." },
+    { n: 60, title: "Spider-Man: No Way Home", type: "movie", year: "2024", platform: "JioHotstar", desc: "A failed memory spell rips open the multiverse and pulls in old Spider villains and faces.", ref: "Tobey and Andrew's Spider-Men appear. Peter is forgotten by the entire world. Post credits a Venom symbiote is left in the MCU." },
+    { n: 61, title: "Doctor Strange in the Multiverse of Madness", type: "movie", year: "2025", platform: "JioHotstar", desc: "Strange protects America Chavez from Wanda's grief warped path through realities.", ref: "The Illuminati of Earth-838 are introduced including Patrick Stewart's Professor X and John Krasinski as Reed Richards. Post credits Clea and the Dark Dimension." },
+    { n: 62, title: "Ms. Marvel", type: "series", year: "2025", platform: "JioHotstar", desc: "A Pakistani American teen in Jersey City discovers her cosmic Noor heritage.", ref: "Final scene reveals Kamala has a mutation, the first official mutant reference in the MCU. Post credits her bangle pulls Carol Danvers across space." },
+    { n: 63, title: "Thor: Love and Thunder", type: "movie", year: "2025", platform: "JioHotstar", desc: "Thor and Jane Foster face Gorr, the God Butcher, who wants to end every divinity.", ref: "Post credits Russell Crowe's Zeus dispatches his son Hercules to kill Thor, an arc still unresolved." },
+    { n: 64, title: "I Am Groot", type: "special", year: "Various", platform: "JioHotstar", desc: "Baby Groot's mischievous misadventures across short bite sized episodes.", ref: "Light comic relief that fills in the Groot growing years between Vol 2 and Vol 3." },
+    { n: 65, title: "She-Hulk: Attorney at Law", type: "series", year: "2025", platform: "JioHotstar", desc: "Jen Walters balances superhuman law and her own reluctant Hulk transformation.", ref: "Daredevil makes a full crossover appearance in his yellow costume. Finale breaks the fourth wall to meet Marvel's K.E.V.I.N. AI." },
+    { n: 66, title: "Werewolf by Night", type: "special", year: "2025", platform: "JioHotstar", desc: "A monster hunting community holds a midnight ceremony with deadly stakes.", ref: "Elsa Bloodstone and Man-Thing introduce the supernatural monster hunter branch of the MCU." },
+    { n: 67, title: "Black Panther: Wakanda Forever", type: "movie", year: "2025", platform: "JioHotstar", desc: "Wakanda mourns T'Challa as the underwater kingdom of Talokan threatens the surface.", ref: "Riri Williams debuts and spins off into Ironheart. Namor and the entire Talokan civilization enter the MCU." },
+    { n: 68, title: "The Guardians of the Galaxy Holiday Special", type: "special", year: "2025", platform: "JioHotstar", desc: "The Guardians try to give Quill the perfect Christmas with predictable chaos.", ref: "Reveals Mantis is Peter Quill's half sister, a thread that pays off emotionally in Vol 3." },
+    { n: 69, title: "Ant-Man and the Wasp: Quantumania", type: "movie", year: "2026", platform: "JioHotstar", desc: "The Lang family is trapped in the Quantum Realm with the exiled Kang the Conqueror.", ref: "Kang the Conqueror is introduced and killed. Post credits the Council of Kangs convenes, with Loki S2 also tying directly into this thread." },
+    { n: 70, title: "Secret Invasion", type: "series", year: "2026", platform: "JioHotstar", desc: "Nick Fury hunts shape shifting Skrulls who have quietly infiltrated Earth's leadership.", ref: "Maria Hill is killed off. Rhodey is revealed to have been a Skrull for years. G'iah absorbs the powers of every Avenger to become the most powerful being on Earth." },
+    { n: 71, title: "Loki (Season 2)", type: "series", year: "End of Time", platform: "JioHotstar", desc: "Loki and Mobius race to save the multiverse as the Sacred Timeline frays. Critical for Doomsday.", ref: "Loki ascends to the throne at the End of Time and personally holds every timeline branch alive. The mechanism that lets Doctor Doom enter the Sacred Timeline." },
+    { n: 72, title: "Echo", type: "series", year: "2025", platform: "JioHotstar", desc: "Maya Lopez returns to her Choctaw roots while severing her ties with Wilson Fisk.", ref: "First series under the Marvel Spotlight banner. Daredevil cameos in his classic yellow suit, bridging into Born Again." },
+    { n: 73, title: "The Marvels", type: "movie", year: "2026", platform: "JioHotstar", desc: "Carol, Kamala, and Monica's powers entangle in a crisis that swaps them across space.", ref: "Post credits Monica wakes up in the X-Men's universe and meets Beast played by Kelsey Grammer, reviving the FOX X-Men link." },
+    { n: 74, title: "Ironheart", type: "series", year: "2025", platform: "JioHotstar", desc: "Riri Williams returns to Chicago and faces a hooded figure trafficking in dark magic.", ref: "Mephisto, the Marvel devil himself, makes his MCU debut as the hooded mystery figure played by Sacha Baron Cohen." },
+    { n: 75, title: "Agatha All Along", type: "series", year: "2026", platform: "JioHotstar", desc: "Agatha Harkness walks the deadly Witches' Road to reclaim her stolen power.", ref: "Wiccan, Wanda's son Billy Maximoff, is reborn and revealed in adult form, setting up the Young Avengers." },
+    { n: 76, title: "Marvel Zombies", type: "series", year: "Alt Timeline 2023", platform: "JioHotstar", desc: "An R-rated animated spinoff where a quantum virus has turned most heroes into zombies. Kamala leads the survivors.", ref: "Set five years after the What If episode that started the outbreak. Blade Knight steals the show. Scarlet Witch returns as the Queen of the Dead." },
+    { n: 77, title: "What If...? (Season 2)", type: "series", year: "Multiverse", platform: "JioHotstar", desc: "The Watcher returns with more multiversal divergences and unexpected team ups.", ref: "Captain Carter's arc deepens and connects to a possible 616 crossover hinted across the season." },
+    { n: 78, title: "What If...? (Season 3)", type: "series", year: "Multiverse", platform: "JioHotstar", desc: "The final season of the Watcher's anthology, threading toward bigger multiverse stakes.", ref: "Episode 5 The Emergence Destroyed the Earth and Episode 7 The Watcher Disappeared directly seed multiversal threats that pay off in Doomsday." },
+    { n: 79, title: "Deadpool & Wolverine", type: "movie", year: "2018+", platform: "JioHotstar", desc: "Wade teams with a broken Logan to save his timeline from the TVA's pruning blade.", ref: "Cameos from Chris Evans as Johnny Storm, Wesley Snipes as Blade, Jennifer Garner as Elektra. Confirms FOX's X-Men films are part of the multiverse heading into Doomsday." },
+
+    { phase: "Phase Six", phaseNum: "Phase 6", phaseBlurb: "The home stretch. Doom is coming. These films and shows are directly priming Doomsday." },
+    { n: 80, title: "Captain America: Brave New World", type: "movie", year: "2027", platform: "JioHotstar", desc: "Sam Wilson takes on a presidential conspiracy and a Red Hulk reveal.", ref: "President Ross transforms into Red Hulk. Adamantium is harvested from the dead Celestial Tiamut, finally making the metal canon in the MCU." },
+    { n: 81, title: "Daredevil: Born Again (Season 1)", type: "series", year: "2025-26", platform: "JioHotstar", desc: "Matt Murdock returns to law and the mask under Mayor Wilson Fisk's New York.", ref: "Punisher returns. Foggy Nelson is killed by Bullseye. Fisk's mayoralty creates the political backdrop for street level heroes during Doomsday." },
+    { n: 82, title: "Thunderbolts*", type: "movie", year: "2027", platform: "JioHotstar", desc: "A team of antiheroes is forced to confront a Void from within. Sets up the New Avengers.", ref: "The asterisk is the punchline: they are revealed as the New Avengers. Sentry and Void are introduced. Post credits the Fantastic Four arrive in 616." },
+    { n: 83, title: "The Fantastic Four: First Steps", type: "movie", year: "1960s alt-Earth", platform: "JioHotstar", desc: "Marvel's First Family debuts in a retro futuristic alternate Earth. Galactus arrives.", ref: "Galactus and Silver Surfer Shalla-Bal both debut. Post credits Doctor Doom appears with young Franklin Richards, the bridge into Doomsday." },
+    { n: 84, title: "Wonder Man (Season 1)", type: "series", year: "2025-27", platform: "JioHotstar", desc: "A meta Hollywood satire about struggling actor Simon Williams chasing a breakthrough role in a fictional Wonder Man remake.", ref: "Ben Kingsley returns as Trevor Slattery from Iron Man 3 and Shang-Chi. Sets up Simon's eventual ionic powered hero turn for the New Avengers era." },
+    { n: 85, title: "The Punisher: One Last Kill", type: "special", year: "2027", platform: "JioHotstar", desc: "A standalone TV special with Jon Bernthal back as Frank Castle, set concurrent with Daredevil Born Again Season 2.", ref: "Curtis Hoyle returns from the Netflix Punisher series. Frank's solo arc that Born Again S2 deliberately keeps separate." },
+    { n: 86, title: "Daredevil: Born Again (Season 2)", type: "series", year: "2026-27", platform: "JioHotstar", desc: "Matt's war with Fisk escalates into open conflict on the streets of NYC.", ref: "Vanessa Fisk is killed by Bullseye, mirroring Foggy's S1 death. Jessica Jones cameos. Open war with Fisk leaves NYC ungoverned right as Doomsday breaks." },
+    { n: 87, title: "VisionQuest", type: "series", year: "2027", platform: "JioHotstar", desc: "White Vision sorts through Red Vision's downloaded memories while battling threats from his past.", ref: "James Spader returns as Ultron. Ruaridh Mollica plays Thomas Shepherd, aka Speed, Wanda's reborn son. Concludes the WandaVision and Agatha trilogy." },
+    { n: 88, title: "Spider-Man: Brand New Day", type: "movie", year: "Cinema 2026", platform: "Cinema", desc: "Peter's next chapter, releasing in theatres on July 31, 2026.", ref: "Mark Ruffalo's Bruce Banner mentors Peter through a strange mutation. Punisher, Scorpion, and the Hand return. Sadie Sink debuts as a major new character.", upcoming: true },
+    { n: 89, title: "Avengers: Doomsday", type: "movie", year: "Cinema 2026", platform: "Cinema", desc: "Robert Downey Jr. returns as Doctor Doom. Releases December 18, 2026.", ref: "Three universes collide: 616 Avengers and New Avengers, the Earth-828 Fantastic Four, and the original FOX X-Men including Magneto, Cyclops, Mystique, and Nightcrawler.", upcoming: true }
+  ];;
+
+  const STORAGE_KEY = "mcu-watch-progress-v6";
+  const THEME_STORAGE_KEY = "mcu-theme-preference-v1";
+  const PHASE_VISIBLE_CLASS = 'phase-visible';
+  let watchedSet = new Set();
+  let currentFilter = 'all';
+  let currentSearch = '';
+  let supabase = null;
+  let currentUser = null;
+  let saveTimer = null;
+  let authMode = 'signin';
+  let toastTimer = null;
+  let badgeLastFocus = null;
+
+  const el = {};
+
+  function cacheElements() {
+    Object.assign(el, {
+      body: document.body,
+      content: document.getElementById('content'),
+      watchedCount: document.getElementById('watched-count'),
+      totalCount: document.getElementById('total-count'),
+      percent: document.getElementById('percent'),
+      progressFill: document.getElementById('progress-fill'),
+      syncPill: document.getElementById('sync-pill'),
+      authStatus: document.getElementById('auth-status'),
+      authStatusText: document.getElementById('auth-status-text'),
+      authActions: document.getElementById('auth-actions'),
+      authModal: document.getElementById('auth-modal'),
+      modalClose: document.getElementById('modal-close'),
+      modalTitle: document.getElementById('modal-title'),
+      modalSubtitle: document.getElementById('modal-subtitle'),
+      authEmail: document.getElementById('auth-email'),
+      authPassword: document.getElementById('auth-password'),
+      authSubmit: document.getElementById('auth-submit'),
+      authMsg: document.getElementById('auth-msg'),
+      searchBox: document.getElementById('searchBox'),
+      themeToggle: document.getElementById('themeToggle'),
+      randomBtn: document.getElementById('randomBtn'),
+      badgeBtn: document.getElementById('badgeBtn'),
+      resetBtn: document.getElementById('reset-btn'),
+      toast: document.getElementById('toast'),
+      badgeSheet: document.getElementById('badge-sheet'),
+      badgeClose: document.getElementById('badge-close'),
+      badgeOkay: document.getElementById('badge-okay'),
+      badgeShare: document.getElementById('badge-share'),
+      badgeTitle: document.getElementById('badge-title'),
+      badgeCopy: document.getElementById('badge-copy'),
+      badgePercent: document.getElementById('badge-percent'),
+      liveRegion: document.getElementById('live-region')
+    });
+  }
+
+  function announce(message) {
+    if (el.liveRegion) el.liveRegion.textContent = message;
+  }
+
+  function showToast(message, type = '') {
+    if (!el.toast) return;
+    clearTimeout(toastTimer);
+    el.toast.textContent = message;
+    el.toast.className = 'toast show' + (type ? ' ' + type : '');
+    announce(message);
+    toastTimer = setTimeout(() => {
+      el.toast.className = 'toast';
+    }, 2600);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function justWatchUrl(title) {
+    const cleaned = title.replace(/\s*\(Season.*\)\s*/i, '').replace(/\s*\(Seasons.*\)\s*/i, '');
+    return 'https://www.justwatch.com/in/search?q=' + encodeURIComponent(cleaned);
+  }
+
+  function setSyncStatus(state, text) {
+    if (!el.syncPill) return;
+    el.syncPill.className = 'sync-pill ' + (state === 'synced' ? '' : state);
+    el.syncPill.textContent = text;
+  }
+
+  function loadFromLocal() {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value ? JSON.parse(value) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveToLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...watchedSet]));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function loadFromCloud() {
+    if (!supabase || !currentUser) return null;
+    try {
+      const { data: row, error } = await supabase
+        .from('mcu_progress')
+        .select('watched_items')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+      if (error) throw error;
+      return Array.isArray(row?.watched_items) ? row.watched_items : [];
+    } catch (error) {
+      console.error('Cloud load failed', error);
+      showToast('Could not load cloud progress. Using device save.', 'error');
+      return null;
+    }
+  }
+
+  async function saveToCloud(immediate = false) {
+    if (!supabase || !currentUser) return;
+    setSyncStatus('syncing', 'Syncing...');
+    try {
+      const { error } = await supabase
+        .from('mcu_progress')
+        .upsert({
+          user_id: currentUser.id,
+          watched_items: [...watchedSet],
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id' });
+      if (error) throw error;
+      setSyncStatus('synced', 'Cloud Synced');
+      if (immediate) showToast('Progress synced to cloud.', 'success');
+    } catch (error) {
+      console.error('Cloud save failed', error);
+      setSyncStatus('local', 'Save Failed');
+      showToast('Cloud sync failed. Your device copy is still safe.', 'error');
+    }
+  }
+
+  async function persistProgress(immediate = false) {
+    saveToLocal();
+    if (!currentUser) {
+      setSyncStatus('local', 'Local Save');
+      return;
+    }
+    clearTimeout(saveTimer);
+    if (immediate) {
+      await saveToCloud(true);
+      return;
+    }
+    saveTimer = setTimeout(() => saveToCloud(false), 500);
+  }
+
+  async function loadProgress() {
+    let progress = loadFromLocal();
+    if (currentUser) {
+      const cloud = await loadFromCloud();
+      if (cloud !== null) {
+        progress = cloud.length ? cloud : progress;
+        if (progress.length && (!cloud.length || JSON.stringify(cloud) !== JSON.stringify(progress))) {
+          watchedSet = new Set(progress);
+          await saveToCloud(false);
+        }
+      }
+    }
+    watchedSet = new Set(progress.filter((n) => data.some((entry) => entry.n === n)));
+  }
+
+  function getThemePreference() {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.body.classList.toggle('dark-mode', isDark);
+    if (el.themeToggle) {
+      el.themeToggle.setAttribute('aria-pressed', String(isDark));
+      el.themeToggle.textContent = isDark ? '☀️ Toggle Light Mode' : '🌙 Toggle Dark Mode';
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {}
+  }
+
+  function initTheme() {
+    const saved = getThemePreference();
+    applyTheme(saved || 'light');
+  }
+
+  function updateAuthUI() {
+    if (!el.authStatus || !el.authStatusText || !el.authActions) return;
+    if (currentUser) {
+      el.authStatus.classList.add('logged-in');
+      el.authStatusText.textContent = `Signed in: ${currentUser.email}`;
+      el.authActions.innerHTML = '<button class="auth-btn ghost" id="logout-btn" type="button">Log Out</button>';
+      document.getElementById('logout-btn').addEventListener('click', handleLogout, { once: true });
+      setSyncStatus('synced', 'Cloud Synced');
+    } else if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+      el.authStatus.classList.remove('logged-in');
+      el.authStatusText.textContent = 'Guest mode - sign in to sync across devices';
+      el.authActions.innerHTML = '<button class="auth-btn primary" id="open-signin" type="button">Log In</button><button class="auth-btn" id="open-signup" type="button">Sign Up</button>';
+      attachAuthOpenHandlers();
+      setSyncStatus('local', 'Local Save');
+    } else {
+      el.authStatus.classList.remove('logged-in');
+      el.authStatusText.textContent = 'Local mode (this device only)';
+      el.authActions.innerHTML = '';
+      setSyncStatus('local', 'Local Save');
+    }
+  }
+
+  function attachAuthOpenHandlers() {
+    const signIn = document.getElementById('open-signin');
+    const signUp = document.getElementById('open-signup');
+    signIn?.addEventListener('click', () => openAuthModal('signin'));
+    signUp?.addEventListener('click', () => openAuthModal('signup'));
+  }
+
+  function openAuthModal(mode) {
+    if (!supabase) {
+      showToast('Login is unavailable right now. Please try again shortly.', 'error');
+      return;
+    }
+    authMode = mode;
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === mode);
+      btn.setAttribute('aria-selected', String(btn.dataset.tab === mode));
+    });
+    el.modalTitle.textContent = mode === 'signin' ? 'Welcome Back!' : 'Join the Mission';
+    el.modalSubtitle.textContent = mode === 'signin'
+      ? 'Sign in to sync your progress across devices.'
+      : 'Create an account to save your watch progress to the cloud.';
+    el.authSubmit.textContent = mode === 'signin' ? 'Log In' : 'Sign Up';
+    el.authPassword.setAttribute('autocomplete', mode === 'signin' ? 'current-password' : 'new-password');
+    el.authMsg.className = 'modal-msg';
+    el.authMsg.textContent = '';
+    el.authModal.classList.add('show');
+    el.body.classList.add('modal-open');
+    setTimeout(() => el.authEmail.focus(), 40);
+  }
+
+  function closeAuthModal() {
+    el.authModal.classList.remove('show');
+    el.body.classList.remove('modal-open');
+  }
+
+  async function handleAuthSubmit() {
+    if (!supabase) return;
+    const email = el.authEmail.value.trim();
+    const password = el.authPassword.value;
+
+    if (!email || !password) {
+      el.authMsg.className = 'modal-msg';
+      el.authMsg.textContent = 'Please enter both email and password.';
+      return;
+    }
+    if (password.length < 6) {
+      el.authMsg.className = 'modal-msg';
+      el.authMsg.textContent = 'Password must be at least 6 characters.';
+      return;
+    }
+
+    el.authSubmit.disabled = true;
+    el.authSubmit.textContent = authMode === 'signin' ? 'Logging In...' : 'Signing Up...';
+    el.authMsg.className = 'modal-msg';
+    el.authMsg.textContent = '';
+
+    try {
+      if (authMode === 'signin') {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        el.authMsg.className = 'modal-msg success';
+        el.authMsg.textContent = 'Signed in! Loading your progress...';
+      } else {
+        const { data: signUpData, error } = await supabase.auth.signUp({ email, password });
+        if (error) throw error;
+        if (signUpData?.session?.user) {
+          el.authMsg.className = 'modal-msg success';
+          el.authMsg.textContent = 'Account created and signed in.';
+        } else {
+          el.authMsg.className = 'modal-msg success';
+          el.authMsg.textContent = 'Account created. Check your email if verification is enabled, then log in.';
+          authMode = 'signin';
+        }
+      }
+      setTimeout(closeAuthModal, 900);
+    } catch (error) {
+      el.authMsg.className = 'modal-msg';
+      el.authMsg.textContent = error?.message || 'Something went wrong. Please try again.';
+    } finally {
+      el.authSubmit.disabled = false;
+      el.authSubmit.textContent = authMode === 'signin' ? 'Log In' : 'Sign Up';
+    }
+  }
+
+  async function handleLogout() {
+    if (!supabase) return;
+    try {
+      await supabase.auth.signOut();
+      showToast('Logged out. Device save remains available.', 'success');
+    } catch (error) {
+      console.error('Logout failed', error);
+      showToast('Could not log out. Please try again.', 'error');
+    }
+  }
+
+  async function initSupabase() {
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+    await new Promise((resolve) => {
+      const existing = document.querySelector('script[data-supabase]');
+      if (existing && window.supabase?.createClient) {
+        resolve();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      script.defer = true;
+      script.dataset.supabase = 'true';
+      script.onload = resolve;
+      script.onerror = resolve;
+      document.head.appendChild(script);
+    });
+    if (!window.supabase?.createClient) {
+      showToast('Supabase failed to load. Guest mode is active.', 'error');
+      return;
+    }
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    const { data: { session } } = await supabase.auth.getSession();
+    currentUser = session?.user || null;
+    supabase.auth.onAuthStateChange(async (_event, sessionData) => {
+      currentUser = sessionData?.user || null;
+      updateAuthUI();
+      await loadProgress();
+      render();
+    });
+  }
+
+  function getFilteredVisibleEntries() {
+    const query = currentSearch.trim().toLowerCase();
+    return data.filter((entry) => {
+      if (entry.phase) return false;
+      const isWatched = watchedSet.has(entry.n);
+      if (currentFilter === 'watched' && !isWatched) return false;
+      if (currentFilter === 'unwatched' && isWatched) return false;
+      if (currentFilter === 'movie' && entry.type !== 'movie') return false;
+      if (currentFilter === 'series' && entry.type !== 'series') return false;
+      if (!query) return true;
+      const blob = [entry.title, entry.desc, entry.ref, entry.year, entry.type].join(' ').toLowerCase();
+      return blob.includes(query);
+    });
+  }
+
+  function getBadgeMeta(percent) {
+    if (percent >= 100) return ['Infinity Titan', 'You completed the full Sacred Timeline. Doctor Doom should be worried.'];
+    if (percent >= 80) return ['Multiverse Master', 'You are in the endgame now. Almost ready for Doomsday.'];
+    if (percent >= 60) return ['Avenger Prime', 'Your watch order is battle-ready and closing on the finish line.'];
+    if (percent >= 40) return ['Timeline Keeper', 'You are holding the core canon together across phases.'];
+    if (percent >= 20) return ['Shield Agent', 'The mission is well underway. Keep pushing through the phases.'];
+    return ['MCU Rookie', 'Keep going — your multiverse run has begun.'];
+  }
+
+  function updatePhaseVisibility(root) {
+    const children = [...root.children];
+    let currentPhase = null;
+    let phaseHasVisibleCards = false;
+    children.forEach((node) => {
+      if (node.classList.contains('phase')) {
+        if (currentPhase && !phaseHasVisibleCards) currentPhase.style.display = 'none';
+        currentPhase = node;
+        phaseHasVisibleCards = false;
+        node.style.display = '';
+        return;
+      }
+      if (node.classList.contains('item') && node.style.display !== 'none') phaseHasVisibleCards = true;
+    });
+    if (currentPhase && !phaseHasVisibleCards) currentPhase.style.display = 'none';
+  }
+
+  function render() {
+    el.content.innerHTML = '';
+    let totalCount = 0;
+    let watchedCount = 0;
+    const query = currentSearch.trim().toLowerCase();
+
+    data.forEach((entry) => {
+      if (entry.phase) {
+        const phase = document.createElement('section');
+        phase.className = 'phase';
+        phase.innerHTML = `<div class="phase-num">${escapeHtml(entry.phaseNum)}</div><div class="phase-title">${escapeHtml(entry.phase)}</div><div class="phase-blurb">${escapeHtml(entry.phaseBlurb)}</div>`;
+        el.content.appendChild(phase);
+        return;
+      }
+
+      totalCount += 1;
+      const isWatched = watchedSet.has(entry.n);
+      if (isWatched) watchedCount += 1;
+
+      let visible = true;
+      if (currentFilter === 'watched' && !isWatched) visible = false;
+      if (currentFilter === 'unwatched' && isWatched) visible = false;
+      if (currentFilter === 'movie' && entry.type !== 'movie') visible = false;
+      if (currentFilter === 'series' && entry.type !== 'series') visible = false;
+      if (visible && query) {
+        const searchBlob = [entry.title, entry.desc, entry.ref, entry.year, entry.type].join(' ').toLowerCase();
+        visible = searchBlob.includes(query);
+      }
+
+      const card = document.createElement('article');
+      card.className = 'item' + (isWatched ? ' watched' : '') + (entry.upcoming ? ' upcoming' : '');
+      if (!visible) card.style.display = 'none';
+      card.dataset.n = String(entry.n);
+      card.setAttribute('tabindex', entry.upcoming ? '-1' : '0');
+      card.setAttribute('role', entry.upcoming ? 'article' : 'button');
+      card.setAttribute('aria-pressed', String(isWatched));
+      card.setAttribute('aria-label', `${entry.title}${entry.upcoming ? ' coming soon' : isWatched ? ' watched' : ' not watched'}`);
+
+      const platformLink = entry.platform === 'Cinema'
+        ? '<span class="platform-link cinema" aria-label="In cinemas">🎬 In Cinemas</span>'
+        : `<a href="${justWatchUrl(entry.title)}" target="_blank" rel="noopener noreferrer" class="platform-link" aria-label="Find ${escapeHtml(entry.title)} on ${escapeHtml(entry.platform)}">▸ ${escapeHtml(entry.platform)}</a>`;
+      const typeLabel = entry.type === 'movie' ? 'Film' : entry.type === 'series' ? 'Series' : 'Special';
+      const referenceBlock = entry.ref ? `<div class="reference"><span class="reference-label">★ Key Scene</span><div class="reference-text">${escapeHtml(entry.ref)}</div></div>` : '';
+
+      card.innerHTML = `
+        <div class="checkbox" aria-hidden="true"></div>
+        <div class="body-content">
+          <div class="number">No. ${String(entry.n).padStart(2, '0')}</div>
+          <div class="title">${escapeHtml(entry.title)}</div>
+          <div class="meta">
+            <span class="tag ${entry.type}">${typeLabel}</span>
+            <span class="year-badge">${escapeHtml(entry.year)}</span>
+          </div>
+          <div class="description">${escapeHtml(entry.desc)}</div>
+          ${referenceBlock}
+          ${platformLink}
+        </div>`;
+
+      if (!entry.upcoming) {
+        const toggle = async () => {
+          if (watchedSet.has(entry.n)) {
+            watchedSet.delete(entry.n);
+            showToast(`${entry.title} marked as unwatched.`);
+          } else {
+            watchedSet.add(entry.n);
+            showToast(`${entry.title} marked as watched.`, 'success');
+          }
+          await persistProgress(false);
+          render();
+        };
+        card.addEventListener('click', (event) => {
+          if (event.target.closest('a')) return;
+          toggle();
+        });
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggle();
+          }
+        });
+      }
+
+      el.content.appendChild(card);
+    });
+
+    updatePhaseVisibility(el.content);
+    el.watchedCount.textContent = String(watchedCount);
+    el.totalCount.textContent = String(totalCount);
+    const percent = totalCount ? Math.round((watchedCount / totalCount) * 100) : 0;
+    el.percent.textContent = percent + '%';
+    el.progressFill.style.width = percent + '%';
+    const visibleCount = getFilteredVisibleEntries().length;
+    announce(`${visibleCount} titles visible. ${watchedCount} of ${totalCount} watched.`);
+  }
+
+  function bindStaticEvents() {
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    el.resetBtn.addEventListener('click', async () => {
+      const confirmed = window.confirm('Reset all watched progress? This cannot be undone.');
+      if (!confirmed) return;
+      watchedSet = new Set();
+      await persistProgress(true);
+      render();
+      showToast('Progress reset.', 'success');
+    });
+
+    el.searchBox.addEventListener('input', () => {
+      currentSearch = el.searchBox.value;
+      render();
+    });
+
+    el.themeToggle.addEventListener('click', () => {
+      applyTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
+    });
+
+    el.randomBtn.addEventListener('click', () => {
+      const visibleItems = [...document.querySelectorAll('.item')].filter((item) => item.style.display !== 'none' && !item.classList.contains('upcoming'));
+      if (!visibleItems.length) {
+        showToast('No visible titles match the current search and filter.', 'error');
+        return;
+      }
+      const unwatchedVisible = visibleItems.filter((item) => !item.classList.contains('watched'));
+      const target = (unwatchedVisible.length ? unwatchedVisible : visibleItems)[Math.floor(Math.random() * (unwatchedVisible.length ? unwatchedVisible.length : visibleItems.length))];
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.focus({ preventScroll: true });
+      target.style.transition = 'transform 0.2s ease';
+      target.style.transform = 'translateY(-4px) scale(1.01)';
+      setTimeout(() => { target.style.transform = ''; }, 700);
+      showToast('Your next watch is highlighted.', 'success');
+    });
+
+    el.badgeBtn.addEventListener('click', () => {
+      badgeLastFocus = document.activeElement;
+      const percent = Number.parseInt(el.percent.textContent, 10) || 0;
+      const [title, copy] = getBadgeMeta(percent);
+      el.badgeTitle.textContent = title;
+      el.badgeCopy.textContent = copy;
+      el.badgePercent.textContent = percent + '%';
+      el.badgeSheet.classList.add('show');
+      el.badgeSheet.setAttribute('aria-hidden', 'false');
+      el.body.classList.add('modal-open');
+      setTimeout(() => el.badgeShare.focus(), 20);
+    });
+
+    const closeBadge = () => {
+      el.badgeSheet.classList.remove('show');
+      el.badgeSheet.setAttribute('aria-hidden', 'true');
+      el.body.classList.remove('modal-open');
+      badgeLastFocus?.focus?.();
+    };
+
+    el.badgeClose.addEventListener('click', closeBadge);
+    el.badgeOkay.addEventListener('click', closeBadge);
+    el.badgeSheet.addEventListener('click', (event) => {
+      if (event.target === el.badgeSheet) closeBadge();
+    });
+    el.badgeShare.addEventListener('click', async () => {
+      const text = `${el.badgeTitle.textContent} — ${el.badgePercent.textContent} complete on The Road to Doomsday MCU tracker.`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Badge copied to clipboard.', 'success');
+      } catch {
+        showToast(text, 'success');
+      }
+    });
+
+    el.modalClose.addEventListener('click', closeAuthModal);
+    el.authModal.addEventListener('click', (event) => {
+      if (event.target === el.authModal) closeAuthModal();
+    });
+    document.querySelectorAll('.tab-btn').forEach((button) => {
+      button.addEventListener('click', () => openAuthModal(button.dataset.tab));
+    });
+    el.authSubmit.addEventListener('click', handleAuthSubmit);
+    el.authPassword.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') handleAuthSubmit();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (el.authModal.classList.contains('show')) closeAuthModal();
+        if (el.badgeSheet.classList.contains('show')) {
+          el.badgeSheet.classList.remove('show');
+          el.badgeSheet.setAttribute('aria-hidden', 'true');
+          el.body.classList.remove('modal-open');
+        }
+      }
+    });
+  }
+
+  function updateCountdown() {
+    const target = new Date('2026-12-18T00:00:00').getTime();
+    const now = Date.now();
+    const diff = target - now;
+    const values = diff <= 0
+      ? { days: 0, hours: 0, mins: 0, secs: 0 }
+      : {
+          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          mins: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+          secs: Math.floor((diff % (1000 * 60)) / 1000)
+        };
+    document.getElementById('cd-days').textContent = String(values.days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(values.hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(values.mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(values.secs).padStart(2, '0');
+  }
+
+  function removeLegendaryIntro() {
+    const intro = document.getElementById('legendaryIntro');
+    setTimeout(() => intro?.remove(), 1600);
+  }
+
+  async function init() {
+    cacheElements();
+    initTheme();
+    bindStaticEvents();
+    removeLegendaryIntro();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    await initSupabase();
+    updateAuthUI();
+    await loadProgress();
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', init, { once: true });
+</script>
+
+
+
+</body>
+</html>
